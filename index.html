@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="EFFO2T 오버워치 개인 코칭 — 리플레이 분석, 맞춤 과제, 실전 승률을 올리는 플레이 습관." />
+  <meta property="og:title" content="EFFO2T 오버워치 코칭" />
+  <meta property="og:description" content="랭크를 올리는 방법이 아니라, 오르는 플레이를 만듭니다." />
+  <meta property="og:type" content="website" />
+  <title>EFFO2T | 오버워치 코칭</title>
+
+  <style>
+    :root{
+      --bg:#070A10;
+      --card:#0E1422;
+      --card2:#0B1020;
+      --text:#EAF0FF;
+      --muted:#A7B0C8;
+      --line:rgba(255,255,255,.10);
+      --accent:#FF8A1E;
+      --accent2:#4DA3FF;
+      --shadow: 0 18px 60px rgba(0,0,0,.40);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color: var(--text);
+      background:
+      linear-gradient(rgba(7,10,16,0.85), rgba(7,10,16,0.9)),
+      url("./images/hero.png") center center / cover no-repeat fixed,
+      var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(1.5) blur(10px);
+      background: rgba(7,10,16,.58);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:12px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo-img{
+        width:34px;
+        height:34px;
+        object-fit:contain;
+        border-radius:8px; /* 둥글게 하고 싶으면 유지 */
+    }
+    .navlinks{display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .navlinks a{
+      font-size:14px; color:var(--muted);
+      padding:8px 10px; border-radius:10px;
+      transition:.2s ease;
+    }
+    .navlinks a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px; padding:12px 14px; border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer; transition:.2s ease;
+      box-shadow:none;
+      font-weight:700;
+    }
+    .btn:hover{transform:translateY(-1px); background: rgba(255,255,255,.10)}
+    .btn.primary{
+      border:none;
+      background: linear-gradient(135deg, rgba(255,138,30,1), rgba(255,84,30,1));
+      box-shadow: 0 18px 50px rgba(255,138,30,.18);
+    }
+    .btn.primary:hover{filter:saturate(1.05) brightness(1.02)}
+    .btn.ghost{
+      background: rgba(255,255,255,.04);
+    }
+
+    .hero{
+        position: relative;
+        padding:54px 0 28px;
+        overflow:hidden;
+        }
+
+        /* 배경 이미지 레이어 */
+        .hero::before{
+            content:"";
+            position:absolute;
+            inset:0;
+
+            background:
+                linear-gradient(rgba(7,10,16,0.75), rgba(7,10,16,0.85)),
+                url("./images/hero.png") center center / cover no-repeat fixed;
+
+            opacity:0.35;   /* 🔥 여기서 투명도 조절 */
+            z-index:0;
+        }
+
+        /* 내부 컨텐츠는 위로 올리기 */
+        .hero > .wrap{
+        position:relative;
+        z-index:1;
+    }
+    .gridHero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .gridHero{grid-template-columns:1fr}
+    }
+    .heroCard{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(14,20,34,.90), rgba(11,16,32,.75));
+      box-shadow: var(--shadow);
+      padding: 26px;
+      position:relative;
+      overflow:hidden;
+    }
+    .heroCard::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(450px 260px at 20% 0%, rgba(255,138,30,.18), transparent 60%),
+        radial-gradient(450px 260px at 85% 20%, rgba(77,163,255,.16), transparent 60%);
+      pointer-events:none;
+    }
+    .heroCard > *{position:relative}
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:13px; color:var(--muted);
+      padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      width:fit-content;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:99px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(255,138,30,.16);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: 40px;
+      line-height:1.12;
+      letter-spacing:-.8px;
+    }
+    @media (max-width: 520px){
+      h1{font-size:34px}
+    }
+    .sub{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size:16px;
+    }
+    .heroActions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .badge{
+      font-size:13px; color:var(--muted);
+      padding:10px 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      border-radius: 14px;
+    }
+
+    .sideCard{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display:flex; flex-direction:column; gap:14px;
+    }
+    .statRow{
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .stat{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .stat .t{font-size:12px; color:var(--muted)}
+    .stat .v{font-size:18px; font-weight:800; margin-top:6px}
+    .pillRow{display:flex; gap:8px; flex-wrap:wrap}
+    .pill{
+      font-size:12px; color:var(--muted);
+      padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+
+    section{padding:22px 0}
+    .sectionHead{
+      display:flex; justify-content:space-between; align-items:flex-end;
+      gap:12px; margin-bottom:12px;
+    }
+    h2{
+      margin:0;
+      font-size:24px;
+      letter-spacing:-.4px;
+    }
+    .hint{color:var(--muted); font-size:14px}
+
+    .cards3{
+      display:grid; gap:12px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 920px){ .cards3{grid-template-columns:1fr} }
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 18px 55px rgba(0,0,0,.28);
+      padding: 18px;
+    }
+    .cardTitle{
+      font-weight:900; font-size:16px; margin-bottom:8px;
+    }
+    .meta{color:var(--muted); font-size:13px; margin-bottom:12px}
+    ul{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    li{margin:6px 0}
+    .price{
+      margin-top:14px;
+      display:flex; align-items:baseline; justify-content:space-between;
+      gap:10px;
+      padding-top:14px;
+      border-top:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:14px;
+    }
+    .price b{color:var(--text); font-size:16px}
+
+    .steps{
+      display:grid; grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 920px){ .steps{grid-template-columns:1fr} }
+    .step{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      padding: 16px;
+    }
+    .num{
+      width:30px;height:30px;border-radius:12px;
+      display:inline-flex;align-items:center;justify-content:center;
+      background: rgba(255,138,30,.14);
+      border:1px solid rgba(255,138,30,.30);
+      color: var(--text);
+      font-weight:900;
+      margin-bottom:10px;
+    }
+    .step .t{font-weight:900; margin:0 0 6px}
+    .step .d{margin:0; color:var(--muted); font-size:14px}
+
+    .quoteGrid{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 920px){ .quoteGrid{grid-template-columns:1fr} }
+    blockquote{
+      margin:0;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      padding: 16px;
+      color: var(--muted);
+    }
+    blockquote b{color:var(--text)}
+    blockquote .who{margin-top:10px; font-size:13px; color:var(--muted)}
+
+    details{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      padding: 12px 14px;
+    }
+    details + details{margin-top:10px}
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      color: var(--text);
+    }
+    details p{margin:10px 0 0; color:var(--muted)}
+
+    .cta{
+      border:1px solid var(--line);
+      border-radius: calc(var(--radius) + 6px);
+      background:
+        radial-gradient(560px 280px at 18% 0%, rgba(255,138,30,.18), transparent 60%),
+        radial-gradient(560px 280px at 85% 20%, rgba(77,163,255,.16), transparent 60%),
+        rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:12px;
+      align-items:center;
+    }
+    @media (max-width: 920px){ .cta{grid-template-columns:1fr} }
+    .cta h3{margin:0 0 8px; font-size:22px}
+    .cta p{margin:0; color:var(--muted)}
+    .ctaBox{
+      display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;
+    }
+    .foot{
+      padding:26px 0 40px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .hr{
+      height:1px;
+      background: rgba(255,255,255,.10);
+      margin: 12px 0 0;
+    }
+    .small{font-size:12px; color:var(--muted)}
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:12px;
+      padding:2px 6px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      display:inline-block;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand" aria-label="Brand">
+          <img src="images/Overwatch_circle_logo.svg.png" alt="EFFO2T 로고" class="logo-img">
+          <span>EFFO2T</span>
+        </div>
+
+        <div class="navlinks" aria-label="Navigation">
+          <a href="#about">소개</a>
+          <a href="#programs">프로그램</a>
+          <a href="#process">코칭 방식</a>
+          <a href="#reviews">후기</a>
+          <a href="#faq">FAQ</a>
+          <a href="#apply" class="btn primary" style="padding:10px 12px; border-radius:12px;">신청</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="gridHero">
+        <div class="heroCard">
+          <div class="kicker"><span class="dot"></span> 오버워치 개인 코칭 · 리플레이 중심 · 맞춤 과제</div>
+          <h1>랭크를 “올리는 방법”이 아니라,<br/> “오르는 플레이”를 만듭니다.</h1>
+          <p class="sub">
+            EFFO2T 코칭은 단순 팁이 아니라 <b>교전 판단 · 포지셔닝 · 쿨/궁 운용 · 루틴</b>을
+            리플레이에서 정확히 찾아 “다음 판부터 적용” 가능하게 정리합니다.
+          </p>
+
+          <div class="heroActions">
+            <a class="btn primary" href="#apply">코칭 신청하기</a>
+            <a class="btn ghost" href="#programs">프로그램 보기</a>
+            <a class="btn" href="#faq">자주 묻는 질문</a>
+          </div>
+
+          <div class="badges" aria-label="Highlights">
+            <div class="badge">✅ 리플레이에서 병목을 정확히 진단</div>
+            <div class="badge">✅ 포지션/영웅별 판단 기준 정리</div>
+            <div class="badge">✅ 맞춤 과제 + 1주 연습 플랜</div>
+          </div>
+        </div>
+
+        <aside class="sideCard" aria-label="Profile Card">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="font-weight:900; font-size:18px;">코치 EFFO2T</div>
+                <div class="hint">Overwatch Player · Coaching</div>
+              </div>
+              <div class="pill" title="Available">🟢 예약 가능</div>
+            </div>
+          </div>
+
+          <div class="statRow">
+            <div class="stat">
+              <div class="t">주 포지션</div>
+              <div class="v">DPS / Tank / Support</div>
+            </div>
+            <div class="stat">
+              <div class="t">진행 방식</div>
+              <div class="v">Discord · 화면공유</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="hint" style="margin-bottom:8px;">주력 영웅</div>
+            <div class="pillRow">
+              <div class="pill">Tracer</div>
+              <div class="pill">Sojourn</div>
+              <div class="pill">Genji</div>
+              <div class="pill">Winston</div>
+              <div class="pill">Ana</div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px; background:rgba(255,255,255,.03)">
+            <div class="hint">빠른 문의</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+              <a class="btn" href="https://open.kakao.com/o/sPl7qQii" target="_blank" rel="noopener noreferrer" id="kakaolinkg">카카오 오픈채팅</a>
+              <a class="btn" href="https://discord.gg/XkkZwbrp" target="_blank" rel="noopener noreferrer" id="discordLink">디스코드</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sectionHead">
+        <h2>코칭 소개</h2>
+        <div class="hint">“왜 지는지”가 보이면, “어떻게 이기는지”는 빨라집니다.</div>
+      </div>
+
+      <div class="card">
+        <div class="cardTitle">이 코칭이 다른 점</div>
+        <div class="meta">
+          단순 팁/하이라이트가 아니라, <b>실전에서 반복 가능한 기준</b>을 세우는 코칭입니다.
+        </div>
+        <ul>
+          <li><b>교전 설계</b>: 들어갈 타이밍/빠질 타이밍/각 잡는 순서를 상황별로 정리</li>
+          <li><b>포지셔닝</b>: 맵/상대 조합에 따라 ‘안전+압박’ 균형을 잡는 기준 제공</li>
+          <li><b>쿨/궁 운용</b>: 한타 승패를 가르는 리소스 교환을 명확히 잡아줌</li>
+          <li><b>맞춤 과제</b>: 1주 플랜으로 연습 방향을 고정(“뭘 해야 할지” 고민 제거)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section id="programs">
+    <div class="wrap">
+      <div class="sectionHead">
+        <h2>코칭 프로그램</h2>
+        <div class="hint">원하는 목표/시간/예산에 맞춰 선택</div>
+      </div>
+
+      <div class="cards3">
+        <div class="card">
+          <div class="cardTitle">A. 1회 리플레이 집중 (60~90분)</div>
+          <div class="meta">빠르게 병목을 찾고, 바로 적용하고 싶은 분</div>
+          <ul>
+            <li>리플레이 1~2판 분석</li>
+            <li>핵심 개선 3가지 “즉시 적용 포인트”</li>
+            <li>맞춤 과제 + 루틴(1주 플랜)</li>
+          </ul>
+          <div class="price"><span>가격</span><b>문의/협의</b></div>
+        </div>
+
+        <div class="card">
+          <div class="cardTitle">B. 2회 패키지 (추천)</div>
+          <div class="meta">분석 → 적용 → 재점검까지 “습관화” 중심</div>
+          <ul>
+            <li>1회: 문제 진단 + 성장 플랜</li>
+            <li>2회: 적용 결과 점검 + 다음 단계 설계</li>
+            <li>실력 재발 방지(루틴 고정)</li>
+          </ul>
+          <div class="price"><span>가격</span><b>문의/협의</b></div>
+        </div>
+
+        <div class="card">
+          <div class="cardTitle">C. 듀오/팀 코칭 (협의)</div>
+          <div class="meta">고정 파티/스크림 운영 · 팀워크 향상</div>
+          <ul>
+            <li>팀 리플레이 분석</li>
+            <li>역할/콜/궁 사이클 정리</li>
+            <li>팀 과제 + 리뷰 방식 제안</li>
+          </ul>
+          <div class="price"><span>가격</span><b>문의/협의</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sectionHead">
+        <h2>코칭 방식</h2>
+        <div class="hint">신청부터 결과물까지, 깔끔하게</div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <p class="t">신청서 작성</p>
+          <p class="d">티어/포지션/목표/고민을 적어주세요.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <p class="t">리플레이 코드 제출</p>
+          <p class="d">최근 2~3개면 충분합니다.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <p class="t">코칭 진행</p>
+          <p class="d">Discord 화면공유로 실시간 피드백.</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <p class="t">요약 노트 + 과제</p>
+          <p class="d">핵심 포인트와 1주 루틴을 정리해드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sectionHead">
+        <h2>후기</h2>
+      </div>
+
+      <div class="quoteGrid">
+        <blockquote>
+          <b>“기준이 생기니까 승률이 달라졌어요.”</b><br/>
+          포지션이랑 교전 타이밍이 늘 애매했는데, 상황별 기준을 잡아줘서 다음날부터 바로 적용됐습니다.
+          <div class="who">— 수강생 A (DPS)</div>
+        </blockquote>
+        <blockquote>
+          <b>“연습 방향이 명확해졌습니다.”</b><br/>
+          그냥 많이 하는 게 아니라, 뭘 고쳐야 하는지 딱 정리해줘서 루틴이 생겼어요.
+          <div class="who">— 수강생 B (Support)</div>
+        </blockquote>
+        <blockquote>
+          <b>“쿨/궁 운영이 한타를 바꿔요.”</b><br/>
+          리소스 교환을 이해하니까 한타가 편해지고, 팀원과 합도 맞아졌습니다.
+          <div class="who">— 수강생 C (Tank)</div>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sectionHead">
+        <h2>FAQ</h2>
+        <div class="hint">자주 묻는 질문</div>
+      </div>
+
+      <details>
+        <summary>티어 제한이 있나요?</summary>
+        <p>없습니다. 현재 티어/목표/환경에 맞춰 진행합니다.</p>
+      </details>
+
+      <details>
+        <summary>준비물은 무엇인가요?</summary>
+        <p>리플레이 코드 2~3개, 주 포지션/주 영웅, 목표(예: “다이아 목표”)만 있으면 됩니다.</p>
+      </details>
+
+      <details>
+        <summary>코칭은 어디서 진행하나요?</summary>
+        <p>기본은 Discord 화면공유로 진행합니다. (필요 시 다른 방식도 협의)</p>
+      </details>
+
+      <details>
+        <summary>코칭 후에 무엇을 받나요?</summary>
+        <p>핵심 개선 포인트 요약 + 맞춤 과제(1주 플랜) + 연습 루틴을 제공합니다.</p>
+      </details>
+
+      <details>
+        <summary>일정 변경/환불 규정은요?</summary>
+        <p>정책은 코치 기준으로 설정하면 됩니다. 예: 24시간 전 변경 가능 / 당일 취소 시 일부 수수료 등.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Apply CTA -->
+  <section id="apply">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h3>지금 코칭 신청하기</h3>
+          <p>신청서를 작성해주시면 확인 후 가능한 시간대를 안내드립니다. 빠른 문의는 오픈채팅/디스코드로 주세요.</p>
+        </div>
+        <div class="ctaBox">
+          <a class="btn primary" href="https://open.kakao.com/o/sPl7qQii" target="_blank" rel="noopener noreferrer" id="fastKaKao">카카오 오픈채팅</a>
+          <a class="btn primary" href="https://discord.gg/XkkZwbrp" target="_blank" rel="noopener noreferrer" id="fastDiscord" href="#">디스코드</a>
+        </div>
+      </div>
+
+      
+
+      <div class="foot">
+        <div class="hr"></div>
+        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <div>© <span id="year"></span> EFFO2T Coaching</div>
+          <div class="small">Made for Overwatch coaching landing page</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ===== CONFIG: 여기만 바꾸면 됨 =====
+    const CONFIG = {       // ← 너의 구글폼 링크로 교체
+      CONTACT_URL: "https://open.kakao.com/o/your-openchat-link" // ← 오픈채팅 또는 디스코드 초대 링크로 교체
+    };
+
+    // Apply links
+    const applyLink = document.getElementById("applyLink");
+    const fastLink  = document.getElementById("fastLink");
+    const contactLink = document.getElementById("contactLink");
+
+    applyLink.href = CONFIG.FORM_URL;
+    fastLink.href = CONFIG.CONTACT_URL;
+    contactLink.href = CONFIG.CONTACT_URL;
+
+    // open in new tab
+    [applyLink, fastLink, contactLink].forEach(a => { a.target = "_blank"; a.rel="noopener noreferrer"; });
+
+    // footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
